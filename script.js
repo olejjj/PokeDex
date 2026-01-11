@@ -32,8 +32,21 @@ class PokeDex {
                 throw new Error(`Pokemon ${name} does not exist`);
             }
             const pokemon = await response.json();
-            console.log(pokemon.sprites.front_default);
-            this.renderStats(name, pokemon.sprites.front_default);
+
+            const speciesRes = await fetch(pokemon.species.url);
+            if(!speciesRes.ok) {
+                throw new Error("something went wrong");
+            }
+            const species = await speciesRes.json();
+
+            const frontImg = pokemon.sprites.front_default;
+            const backImg = pokemon.sprites.back_default;
+            const mainType = pokemon.types[0].type.name;
+            const height = pokemon.height;
+            const weight = pokemon.weight;
+            const genderRate = species.gender_rate;
+
+            this.renderStats(name, frontImg, backImg, mainType, height, weight, genderRate);
 
         } catch (err) {
             console.log(err);
