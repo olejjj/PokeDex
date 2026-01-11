@@ -29,16 +29,14 @@ body {
     display: grid;
     height: 60%;
     width: auto;
-    /*border: #282828 2px solid;*/
     grid-template-areas:
             "input button"
             "stats stats";
 
     grid-template-rows: auto 1fr;
-
 }
 
-.pokeInput {
+#pokeInput {
     border: none;
     font-size: 1.2rem;
     grid-area: input;
@@ -49,11 +47,11 @@ body {
 
 }
 
-.pokeInput::placeholder {
+#pokeInput::placeholder {
     opacity: 0.5;
 }
 
-.submit {
+#submit {
     grid-area: button;
     padding: 16px 32px;
     cursor: pointer;
@@ -68,8 +66,55 @@ body {
     margin-left: 10px;
 }
 
-.submit:hover {
+#submit:hover {
     background-color: #1A3A50;
     border-color: #68B0E0;
     transition: background-color 0.2s;
+}
+
+.stats-container {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    grid-area: stats;
+    border: 3px solid #0d4a70;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    margin-top: 30px;
+    background: rgba(255, 215, 0, 0.1);
+}
+
+#pokeName {
+    color: #1a1a1a;
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 15px;
+    margin-right: 15px;
+    margin-left: 15px;
+
+}
+
+#images {
+    display: flex;
+    justify-content: space-around;
+}
+
+.pokeImg {
+    width: 45%;
+    height: auto;
+}
+
+table, td {
+    border: 1px solid rgba(0, 0, 0, 0.4);
+    border-collapse: collapse;
+}
+
+td {
+    padding-left: 20px;
+}
+
+#error-handler {
+    display: none;
+    color: #FFC400;
+    margin: 15px;
+    text-align: center;
 }
