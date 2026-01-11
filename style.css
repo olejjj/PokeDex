@@ -29,13 +29,11 @@ body {
     display: grid;
     height: 60%;
     width: auto;
-    /*border: #282828 2px solid;*/
     grid-template-areas:
             "input button"
             "stats stats";
 
     grid-template-rows: auto 1fr;
-
 }
 
 #pokeInput {
@@ -88,8 +86,10 @@ body {
     color: #1a1a1a;
     font-size: 1.4rem;
     font-weight: 600;
-    margin-top: 15px;
     text-align: center;
+    margin-top: 15px;
+    margin-right: 15px;
+    margin-left: 15px;
 
 }
 
@@ -110,4 +110,11 @@ table, td {
 
 td {
     padding-left: 20px;
+}
+
+#error-handler {
+    display: none;
+    color: #FFC400;
+    margin: 15px;
+    text-align: center;
 }

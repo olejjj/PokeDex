@@ -11,30 +11,30 @@
     <div class="searchBar-container">
       <input id="pokeInput" type="text" placeholder="Pokemon name...">
       <button id="submit">Search</button>
+        <h2 id="error-handler"></h2>
       <div class="stats-container">
         <h2 id="pokeName">Pikachu</h2>
           <div id="images">
-              <img class="pokeImg" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="pikachu from front">
-              <img class="pokeImg" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/25.png" alt="pikachu from back">
+              <img id="frontImg" class="pokeImg" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="pikachu from front">
+              <img id="backImg" class="pokeImg" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/25.png" alt="pikachu from back">
           </div>
           <table>
               <tr>
-                  <td id="type"><b>type</b></td>
-                  <td>electric</td>
+                  <td><b>type</b></td>
+                  <td id="type">electric</td>
               </tr>
               <tr>
-                  <td id="height"><b>height</b></td>
-                  <td>4</td>
+                  <td><b>height</b></td>
+                  <td id="height">40cm</td>
               </tr>
               <tr>
-                  <td id="weight"><b>weight</b></td>
-                  <td>60</td>
+                  <td><b>weight</b></td>
+                  <td id="weight">6kg</td>
               </tr>
               <tr>
-                  <td id="gender"><b>gender rate</b></td>
-                  <td>50% <i class="fa-solid fa-person" style="color: darkblue"></i> / 50% <i class="fa-solid fa-person-dress" style="color: pink"></i></td>
+                  <td><b>gender rate</b></td>
+                  <td id="gender">50% <i class="fa-solid fa-person" style="color: darkblue"></i> / 50% <i class="fa-solid fa-person-dress" style="color: pink"></i></td>
               </tr>
-
           </table>
       </div>
     </div>
