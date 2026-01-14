@@ -9,10 +9,20 @@
 <body>
   <div class="half">
     <div class="searchBar-container">
-      <input id="pokeInput" type="text" placeholder="Pokemon name...">
+      <div id="input-wrapper">
+          <input id="pokeInput" type="text" placeholder="Pokemon name..." autocomplete="off">
+          <div id="search-suggestions">
+              <ul id="ulist">
+<!--                  <li>Pikachu</li>-->
+<!--                  <li>Charizard</li>-->
+<!--                  <li>Mewtwo</li>-->
+              </ul>
+          </div>
+      </div>
       <button id="submit">Search</button>
+
         <h2 id="error-handler"></h2>
-      <div class="stats-container">
+        <div class="stats-container">
         <h2 id="pokeName">Pikachu</h2>
           <div id="images">
               <img id="frontImg" class="pokeImg" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="pikachu from front">
