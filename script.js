@@ -86,33 +86,43 @@ class PokeDex {
         })
 
         this.input.addEventListener("input", () => {
-            console.log(this.input.value);
             this.handleSuggestions(this.input.value);
         })
     }
 
     handleSuggestions(text) {
         const trimedText = text.trim().toLowerCase()
-        if (trimedText === "") {
-            const suggestions = document.querySelectorAll("li");
-            suggestions.forEach(suggestion => {
-                this.searchSuggestions.style.display = "none";
-            })
+        if(trimedText === "") {
+            this.deleteUl();
+            return;
         }
-        const suggerstions = this.allPokemonNames.filter(name => {
+        let suggerstions = this.allPokemonNames.filter(name => {
             return name.startsWith(trimedText);
         })
-        this.addSuggestions(suggerstions.slice(0, 5));
+
+        const slicedSuggestions = suggerstions.slice(0, 5);
+        this.addSuggestions(slicedSuggestions);
     }
 
     addSuggestions(arr) {
+        this.deleteUl();
+        if (arr.length === 0) return;
         this.searchSuggestions.style.display = "block";
         arr.forEach(name => {
             const li = document.createElement("li");
-
             li.textContent = name;
             this.ul.appendChild(li);
+            li.addEventListener("click", e => {
+                this.fetchPokemon(e.target.textContent);
+                this.input.value = "";
+                this.deleteUl();
+            });
         })
+    }
+
+    deleteUl() {
+        this.ul.innerHTML = "";
+        this.searchSuggestions.style.display = "none";
     }
 
     renderStats(stats) {
@@ -140,7 +150,6 @@ class PokeDex {
         this.errorHandler.innerHTML = `Pokemon ${name} does not exist`;
         this.errorHandler.style.display = "inline";
     }
-
 
 }
 
